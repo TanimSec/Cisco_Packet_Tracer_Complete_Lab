@@ -14,9 +14,9 @@ This repository contains a collection of Cisco Packet Tracer (`.pkt`) lab files.
 | **T5: Wireless to Wired** - Connect the Access Point to a switch | `t5_ap_switch.pkt` |
 | **T6: DHCP Services** - Simulate DHCP in Cisco Packet Tracer | `t6_dhcp.pkt` |
 | **T7: Email Services** - Simulate Email Server in Cisco Packet Tracer | `t7_email.pkt` |
-| **T9: FTP Services** - Simulate FTP in Cisco Packet Tracer | `t9_ftp.pkt` |
-| **T10: Web Services** - Simulate HTTP in Cisco Packet Tracer | `t10_http.pkt` |
-| **T11: IoT Integration** - Simulate IoT in Cisco Packet Tracer | `t11_iot.pkt` |
+| **T9: FTP Services** - Simulate FTP in Cisco Packet Tracer | `t8_ftp.pkt` |
+| **T10: Web Services** - Simulate HTTP in Cisco Packet Tracer | `t9_http.pkt` |
+| **T11: IoT Integration** - Simulate IoT in Cisco Packet Tracer | `t10_iot.pkt` |
 
 ## How to Use
 1. Ensure you have the required version of **Cisco Packet Tracer** installed.
