@@ -1,0 +1,61 @@
+!
+no service password-encryption
+!
+hostname OT-SW
+!
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+username admin secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no ip domain-lookup
+ip domain-name zagato.lab
+!
+spanning-tree mode rapid-pvst
+!
+interface FastEthernet1/1
+ switchport access vlan 70
+ switchport mode access
+!
+interface FastEthernet1/2
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet1/3
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet1/4
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet1/5
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet1/6
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet1/7
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet1/8
+ switchport access vlan 70
+ switchport mode access
+ spanning-tree portfast
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

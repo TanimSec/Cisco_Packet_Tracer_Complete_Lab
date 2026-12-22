@@ -1,0 +1,50 @@
+: Saved
+:
+ASA Version 8.4(2)
+!
+hostname OT-FW
+names
+!
+interface Ethernet0/0
+ switchport access vlan 2
+!
+interface Ethernet0/1
+ switchport access vlan 1
+!
+interface Ethernet0/2
+ switchport access vlan 1
+!
+interface Ethernet0/3
+ switchport access vlan 1
+!
+interface Ethernet0/4
+ switchport access vlan 1
+!
+interface Ethernet0/5
+ switchport access vlan 1
+!
+interface Ethernet0/6
+ switchport access vlan 1
+!
+interface Ethernet0/7
+ switchport access vlan 1
+!
+interface Vlan1
+ nameif inside
+ security-level 100
+ ip address 10.30.70.1 255.255.255.0
+!
+interface Vlan2
+ nameif outside
+ security-level 0
+ ip address 10.30.254.18 255.255.255.252
+!
+route outside 0.0.0.0 0.0.0.0 10.30.254.17 1
+!
+access-list OT-IN extended permit icmp any any
+access-list OT-IN extended permit tcp 10.30.10.0 255.255.255.0 host 10.30.70.10 eq www
+!
+access-group OT-IN in interface outside
+!
+telnet timeout 5
+ssh timeout 5

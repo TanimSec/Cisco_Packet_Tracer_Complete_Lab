@@ -1,0 +1,64 @@
+!
+no service password-encryption
+!
+hostname EDGE1
+!
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+username admin secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no ip domain-lookup
+ip domain-name soteks.lab
+!
+interface GigabitEthernet0/0
+ description WAN TO ISP1
+ ip address 203.0.113.2 255.255.255.252
+ ip nat outside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description LAN TO CORE
+ ip address 10.10.254.1 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description TO OTHER EDGE
+ ip address 10.10.254.9 255.255.255.252
+ ip nat inside
+ duplex auto
+ speed auto
+!
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 10.10.254.0 0.0.0.255 area 0
+ default-information originate
+!
+router bgp 65010
+ bgp log-neighbor-changes
+ no synchronization
+ neighbor 203.0.113.1 remote-as 65001
+ network 203.0.113.8 mask 255.255.255.248
+!
+ip nat inside source list 1 interface GigabitEthernet0/0 overload
+ip nat inside source static 10.10.50.10 203.0.113.9
+ip classless
+ip route 0.0.0.0 0.0.0.0 203.0.113.1
+ip route 203.0.113.8 255.255.255.248 Null0
+!
+access-list 1 permit 10.10.0.0 0.0.255.255
+!
+logging 10.10.40.10
+ntp server 10.10.40.10
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

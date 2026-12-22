@@ -1,0 +1,49 @@
+!
+no service password-encryption
+!
+hostname ISP1
+!
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+username admin secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no ip domain-lookup
+ip domain-name isp.lab
+!
+interface GigabitEthernet0/0
+ description TO EDGE1
+ ip address 203.0.113.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ description TO ISP2
+ ip address 192.0.2.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ description INTERNET SERVICES
+ ip address 8.8.8.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+router bgp 65001
+ bgp log-neighbor-changes
+ no synchronization
+ neighbor 203.0.113.2 remote-as 65020
+ neighbor 192.0.2.2 remote-as 65002
+ network 203.0.113.0 mask 255.255.255.252
+ network 192.0.2.0 mask 255.255.255.252
+ network 8.8.8.0 mask 255.255.255.0
+!
+ip classless
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end

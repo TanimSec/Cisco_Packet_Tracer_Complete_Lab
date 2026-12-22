@@ -1,0 +1,116 @@
+!
+no service password-encryption
+!
+hostname BRANCH-SW
+!
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+username admin secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no ip domain-lookup
+ip domain-name zagato.lab
+!
+interface FastEthernet0/1
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/2
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/3
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/4
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/5
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/6
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/7
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/8
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/9
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/10
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/11
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/12
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/13
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/14
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/15
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/16
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/17
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/18
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/19
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/20
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/21
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/22
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/23
+ switchport mode access
+ spanning-tree portfast
+!
+interface FastEthernet0/24
+ switchport mode access
+ spanning-tree portfast
+!
+line con 0
+ logging synchronous
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+end
