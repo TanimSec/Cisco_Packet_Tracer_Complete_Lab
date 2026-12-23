@@ -146,14 +146,11 @@ def build(spec, seed):
               " network %s 0.0.0.255 area 0" % a(254, 0), " default-information originate", "!"]
         c += ["router bgp %d" % asn, " bgp log-neighbor-changes", " no synchronization",
               " neighbor %s remote-as %d" % (peer, peer_as)]
-        if num == 1:
-            c.append(" network 203.0.113.8 mask " + M29)
+        c.append(" network 203.0.113.8 mask " + M29)  # both edges publish the DMZ so either ISP can fail
         c += ["!", "ip nat inside source list 1 interface %s0 overload" % G]
-        if num == 1:
-            c.append("ip nat inside source static %s 203.0.113.9" % a(DMZ, 10))
+        c.append("ip nat inside source static %s 203.0.113.9" % a(DMZ, 10))
         c += ["ip classless", "ip route 0.0.0.0 0.0.0.0 " + peer]
-        if num == 1:
-            c.append("ip route 203.0.113.8 %s Null0" % M29)
+        c.append("ip route 203.0.113.8 %s Null0" % M29)
         c += ["!", "access-list 1 permit %s 0.0.255.255" % lan, "!"]
         return t.device("r2911", "EDGE%d" % num, x, 210, c + tail(log),
                         {G + "0": (wan, M30), G + "1": (core_ip, M30), G + "2": (cross, M30)})
@@ -194,7 +191,7 @@ def build(spec, seed):
         if not two:
             up.append((G + "2", a(254, 6)))
         for i, (p, addr) in enumerate(up):
-            # EDGE1 owns the DMZ static NAT, so a single core must prefer it for return traffic
+            # EDGE1 is the primary exit; EDGE2 takes over when it loses its ISP
             cost = ["ip ospf cost 50"] if i else []
             c += intf(p, "description TO EDGE", "no switchport", ip(addr, M30), *cost, "duplex auto", "speed auto")
             routed[p] = (addr, M30)
